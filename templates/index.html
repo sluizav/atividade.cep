@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta de CEP</title>
+
+    <style>
+        body {
+            background-color: #fff0f5;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #eac5d3;
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d66b91;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 90%;
+            padding: 13px;
+            border: 2px solid #f3c4d5;
+            border-radius: 12px;
+            outline: none;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        input:focus {
+            border-color: #dc83a5;
+        }
+
+        button {
+            background-color: #e99ab6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #d9789c;
+            transform: scale(1.05);
+        }
+
+        .resultado {
+            background-color: #fff5f8;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 25px;
+            text-align: left;
+            color: #805466;
+        }
+
+        .resultado p {
+            margin: 10px 0;
+        }
+
+        .mensagem {
+            color: #d66b91;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1> Consulta de CEP</h1>
+
+        <form action="/buscarcep" method="POST">
+
+            <input
+                type="text"
+                name="cep"
+                placeholder="Digite seu CEP"
+                maxlength="9"
+                required
+            >
+
+            <br>
+
+            <button type="submit">Buscar</button>
+
+        </form>
+
+        {% if mensagem %}
+            <p class="mensagem">{{ mensagem }}</p>
+        {% endif %}
+
+        {% if endereco %}
+
+            <div class="resultado">
+
+                <h3>Endereço encontrado</h3>
+
+                <p><strong>CEP:</strong> {{ endereco.cep }}</p>
+
+                <p><strong>Rua:</strong> {{ endereco.logradouro }}</p>
+
+                <p><strong>Bairro:</strong> {{ endereco.bairro }}</p>
+
+                <p><strong>Cidade:</strong> {{ endereco.localidade }}</p>
+
+                <p><strong>Estado:</strong> {{ endereco.uf }}</p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
